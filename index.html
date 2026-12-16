@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politično korektna Domača naloga za RD</title>
+    <script type="module" src="./src/main.ts"></script>
+    <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .zadaj {
+            position: fixed;
+            width: 100%;
+            z-index: 3;
+        }
+
+        .spredaj {
+            position: relative;
+            top: 0;
+            left: 0;
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+            display: flex;
+        }
+
+        .stolpec {
+            height: 100%;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        h1 {
+            color: whitesmoke;
+            width: 100%;
+            text-align: center;
+        }
+
+        canvas {
+            width: 854px;
+            height: 480px;
+            border: 2px solid whitesmoke;
+            border-radius: 2vh;
+        }
+
+        div {
+            color: whitesmoke;
+        }
+
+        .polje {
+            border: 2px solid whitesmoke;
+            border-radius: 2vh;
+            padding: 1vh;
+            display: flex;
+            flex-direction: column;
+            margin-top: 0.67vh;
+            background-color: rgb(1 1 1 / 0.4);
+        }
+
+        .polje p {
+            color: whitesmoke;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        label {
+            font-size: 0.67rem;
+        }
+
+        input[type=number] {
+            width: 4vw;
+        }
+    </style>
+</head>
+
+<body>
+    <img class="zadaj" src="./data/pics/AIodzadje.webp" alt="prijedno odzadje ki lepo ustvari vzdušje" />
+    <div class="spredaj">
+        <!--LEVO-->
+        <div class="stolpec">
+            <div style="height: 3vh; width: 100%;"></div>
+            <div style="padding: 0.5vh;">
+
+                <div class="polje">Ambient:
+                    <div>
+                        <label for="aR">R: </label>
+                        <input type="range" min="1" max="100" value="30" class="slider" id="aR">
+
+                    </div>
+                    <div>
+                        <label for="aG">G: </label>
+                        <input type="range" min="1" max="100" value="30" class="slider" id="aG">
+                    </div>
+                    <div>
+                        <label for="aB">B:</label>
+                        <input type="range" min="1" max="100" value="30" class="slider" id="aB">
+                    </div>
+                </div>
+                <div class="polje">
+                    Županov koeficient:
+                    <div>
+                        <label for="zk">Vrednost</label>
+                        <input type="range" min="1" max="100" value="30" class="slider" id="zk">
+                    </div>
+                </div>
+                <div class="polje">
+                    Kamera:
+                    <div>
+                        <label for="Cfov">fov</label>
+                        <input type="range" min="1" max="180" value="30" class="slider" id="Cfov">
+                        <div>
+                            <label for="Cblizu">blizu:</label>
+                            <input type="number" id="Cblizu">
+                            <label for="Cdalec">dalec:</label>
+                            <input type="number" id="Cdalec">
+                        </div>
+                        <p>Pozicija:</p>
+                        <div>
+                            <label for="Cx">x</label>
+                            <input type="number" id="Cx">
+                            <label for="Cy">y</label>
+                            <input type="number" id="Cy">
+                            <label for="Cz">z</label>
+                            <input type="number" id="Cz">
+                        </div>
+                        <p>Tarca:</p>
+                        <div>
+                            <label for="Ctx">x</label>
+                            <input type="number" id="Ctx">
+                            <label for="Cty">y</label>
+                            <input type="number" id="Cty">
+                            <label for="Ctz">z</label>
+                            <input type="number" id="Ctz">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--SREDINA-->
+        <div class="stolpec" style="flex: 1.5;">
+
+            <div style="height: 3vh; width: 100%;"></div>
+
+            <h1>🎄Politično korektna domača naloga ☃️</h1>
+            <canvas id="platno"></canvas>
+        </div>
+        <!--DESNO-->
+        <div class="stolpec"></div>
+    </div>
+</body>
+
+</html>

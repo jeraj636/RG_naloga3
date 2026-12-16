@@ -1,0 +1,92 @@
+{
+  "models": [
+    "data/box/cube.obj",
+    "data/luc/lamp_stand.obj",
+    "data/luc/lamp_head.obj",
+    "data/stol/stol.obj"
+  ],
+  "materials": [
+    {
+      "diffuse": [1, 1, 1],
+      "specular": [1, 1, 1],
+      "shininess": 32,
+      "diffuseMap": "data/box/diffuse.png",
+      "specularMap": "data/box/specular.png"
+    },
+    {
+      "diffuse": [1, 1, 1],
+      "specular": [1, 1, 1],
+      "shininess": 64,
+      "diffuseMap": "data/luc/rosewood_veneer1_diff_1k.jpg",
+      "specularMap": "data/luc/rosewood_veneer1_spec_1k.jpg"
+    },
+    {
+      "diffuse": [1, 0.77, 0.22],
+      "specular": [0.1, 0.1, 0.1],
+      "shininess": 2,
+      "diffuseMap": "data/luc/lamp_head_diff_1k.jpg",
+      "specularMap": "data/luc/lamp_head_spec_1k.jpg"
+    },
+    {
+      "diffuse": [1, 1, 1],
+      "specular": [1, 1, 1],
+      "shininess": 32,
+      "diffuseMap": "data/stol/Monobloc_plastic_chair_diff.png",
+      "specularMap": "data/stol/Monobloc_plastic_chair_spec.png"
+    }
+  ],
+  "ambient": [0.3, 0.3, 0.3],
+  "lights": [
+    {
+      "source": [0, -1, -1],
+      "color": [1, 1, 1],
+      "intensity": 1,
+      "type": "distant"
+    },
+    {
+      "source": [1, 2.5, 0],
+      "color": [1, 0.77, 0.22],
+      "intensity": 1,
+      "type": "point"
+    }
+  ],
+  "camera": {
+    "fov": 90,
+    "near": 0.1,
+    "far": 1000,
+    "position": [0.5, 3.5, 4],
+    "target": [0, 1, 0]
+  },
+  "scene": [
+    {
+      "model": 0,
+      "scale": [1, 1, 1],
+      "rotation": [0, 45, 0],
+      "translation": [1, 1, 0],
+      "material": 0
+    },
+    {
+      "model": 1,
+      "scale": [0.9, 0.7, 0.9],
+      "rotation": [0, 0, 0],
+      "translation": [0, 1, 0],
+      "material": 1,
+      "parent": 0
+    },
+    {
+      "model": 2,
+      "scale": [1, 1, 1],
+      "rotation": [0, 0, 0],
+      "translation": [0, 0.04, 0],
+      "material": 2,
+      "parent": 1
+    },
+    {
+      "model": 3,
+      "scale": [4, 4, 4],
+      "rotation": [0, 0, 0],
+      "translation": [-3, 0, 0],
+      "material": 3
+    }
+  ]
+}
