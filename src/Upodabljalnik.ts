@@ -9,19 +9,6 @@ export class Upodabljalnik {
   private readonly vzorcevalnik: GPUSampler;
   private readonly globinskaTekstura: GPUTexture;
   private readonly shaderModul: GPUShaderModule;
-  // TODO
-  public async preveriPrevajanje(): Promise<void> {
-    try {
-      const info = await this.shaderModul.getCompilationInfo();
-      for (const sporocilce of info.messages) {
-        console.error(
-          `[${sporocilce.lineNum}:${sporocilce.linePos}] ${sporocilce.message}`,
-        );
-      }
-    } catch {
-      console.log("Napaka");
-    }
-  }
 
   private constructor(
     platno: HTMLCanvasElement,

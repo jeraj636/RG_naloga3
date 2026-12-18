@@ -81,6 +81,8 @@ export class Objekt3D {
   public pripraviZaIzris(gpuNaprava: GPUDevice, globlnaMatrika: mat4) {
     const matrikaNormal = mat3.create();
     mat3.fromMat4(matrikaNormal, globlnaMatrika);
+    mat3.invert(matrikaNormal, matrikaNormal);
+    mat3.transpose(matrikaNormal, matrikaNormal);
     const normalaMat4 = mat4.fromValues(
       matrikaNormal[0],
       matrikaNormal[1],

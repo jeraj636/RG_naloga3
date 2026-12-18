@@ -1,13 +1,12 @@
+import { MegaUpravljalec } from "./megaUpravljalec";
 import { Scena } from "./Scena";
 import { ustvariOpisovalca } from "./ScenaOpisovalec";
 import { Upodabljalnik } from "./Upodabljalnik";
-import { Upravljalec } from "./upravljalec";
 
 const upodablajnik = await Upodabljalnik.Ustvari(
   "platno",
   "../wgsl/shader.wgsl",
 );
-await upodablajnik.preveriPrevajanje();
 const pomembniPodatko = upodablajnik.dobiPomembnePodatke();
 const scena = await Scena.NarediVseTakoDaBoLepoInPrav(
   await ustvariOpisovalca("../data/scene.json"),
@@ -16,13 +15,9 @@ const scena = await Scena.NarediVseTakoDaBoLepoInPrav(
   pomembniPodatko.vzorcnik,
 );
 
-Upravljalec.init(scena);
-
+MegaUpravljalec.init(scena);
 function update() {
-  requestAnimationFrame(() => {
-    upodablajnik.upodobi(scena);
-    update();
-  });
+  upodablajnik.upodobi(scena);
+  requestAnimationFrame(update);
 }
-
-update();
+requestAnimationFrame(update);
