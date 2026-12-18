@@ -46,7 +46,7 @@
     {
       "source": [1, 2.5, 0],
       "color": [1, 0.77, 0.22],
-      "intensity": 1,
+      "intensity": 15,
       "type": "point"
     }
   ],

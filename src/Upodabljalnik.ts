@@ -204,7 +204,7 @@ export class Upodabljalnik {
         {
           view: this.gpuKontekst.getCurrentTexture().createView(),
           loadOp: "clear",
-          clearValue: [1, 1, 1, 1],
+          clearValue: [0.3, 0.6, 0.8, 1],
           storeOp: "store",
         },
       ],

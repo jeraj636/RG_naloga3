@@ -57,12 +57,12 @@ struct FragmentVhod {
 @group(3) @binding(2) var zrcalnaTeskstura : texture_2d<f32>;
 @group(3) @binding(3) var vzorcevalnik : sampler;
 
-fn lambert(intenziteta : f32, rd : vec3f, l : vec3f, n : vec3f) ->vec3f{
-    return intenziteta * rd * max(0.0, dot(l, n));
+fn lambert(I : vec4f, Rd : vec4f, l : vec4f, n : vec4f) ->vec4f{
+    return I * Rd * max(0.0, dot(l, n));
 }
-fn phong(intenziteta : f32, rs : vec3f, n : vec3f, l : vec3f, e : vec3f, s : f32) -> vec3f{
+fn phong(I : vec4f, Rs : vec4f, n : vec4f, l : vec4f, e : vec4f, s : f32) -> vec4f{
     var r = reflect(-l, n);
-    return intenziteta * rs * pow(max(0.0, dot(r, e)), s);
+    return I * Rs * pow(max(0.0, dot(r, e)), s);
 }
 
 @vertex
@@ -84,36 +84,40 @@ fn vs(tocka : Tocka) -> VerteksIzhod {
 
 @fragment
 fn fs(vhod : FragmentVhod) -> @location(0) vec4f {
-    var zupanovaKomponenta = vec4f(luciSplosno.zupanovKoeficient, 0.0, 0.0, 0.0);
-    var difuznaTek = textureSample(difuznaTekstura, vzorcevalnik, vhod.teksturneKoordinate);
-    var zrcalnaTek = textureSample(zrcalnaTeskstura, vzorcevalnik, vhod.teksturneKoordinate);
+    var n : vec4f = vec4f(normalize(vhod.normalaVogala), 0.0);
+    var Rd : vec4f = vec4f(material.difuzna, 1.0) * textureSample(difuznaTekstura, vzorcevalnik, vhod.teksturneKoordinate);
+    var Rs : vec4f = vec4f(material.zrcalna, 1.0) * textureSample(zrcalnaTeskstura, vzorcevalnik, vhod.teksturneKoordinate);
+    var La : vec4f = vec4f(luciSplosno.ambient, 1.0);
 
-    var ambient = luciSplosno.ambient * (material.difuzna * difuznaTek.rgb);
-    var osvetlitev : vec3f = vec3f(0.0, 0.0, 0.0);
-
-    var n = normalize(vhod.normalaVogala);
-    var e = normalize(kamera.pozicija - vhod.tockaVSvetu);
-
-    for (var i = 0u; i < arrayLength(&lucke); i += 1)
+    var ambientniaKomponenta = La * Rd;
+    var zupanovaKomponenta : vec4f = vec4f(luciSplosno.zupanovKoeficient, 0.0, 0.0, 0.0);
+    var lambertovaKomponenta : vec4f = vec4f(0.0, 0.0, 0.0, 0.0);
+    var phongovaKomponenta : vec4f = vec4f(0.0, 0.0, 0.0, 0.0);
+    for(var i : u32 = 0; i < u32(luciSplosno.stLuck); i++)
     {
-        var trenutnalucka : Luc = lucke[i];
-        var smer : vec3f;
-        var intenziteta = trenutnalucka.moc;
-
-        if (trenutnalucka.tip == 0.0)
+        var trenutnaLucka = lucke[i];
+        var l : vec4f = vec4f(0.0, 0.0, 0.0, 0.0);
+        var I : vec4f = vec4f(trenutnaLucka.moc * trenutnaLucka.barva, 1.0);
+        var e : vec4f = -vec4f(normalize(vhod.tockaVSvetu - kamera.pozicija), 0.0);
+        var s : f32 = material.sijaj;
+        if(trenutnaLucka.tip == 1)
         {
-            smer = -normalize(trenutnalucka.vir);
-        } else {
-            var doLucke = trenutnalucka.vir - vhod.tockaVSvetu;
-            var razdalja = max(length(doLucke), 0.001);
-            smer = doLucke / razdalja;
-            intenziteta /= (razdalja * razdalja);
+            //tocka
+            l = vec4f(-normalize(vhod.tockaVSvetu - trenutnaLucka.vir), 0.0);
+            var d : f32 = distance(vhod.tockaVSvetu, trenutnaLucka.vir);
+            if(d > 0.0001)
+            {
+                I = I / (d * d);
+            }
         }
-
-        var lambertovDel = lambert(intenziteta, material.difuzna * difuznaTek.rgb, smer, n);
-        var phongovDel = phong(intenziteta, material.zrcalna * zrcalnaTek.rgb, n, smer, e, material.sijaj);
-        osvetlitev += trenutnalucka.barva * (lambertovDel + phongovDel);
+        else
+        {
+            l = vec4(-trenutnaLucka.vir, 0.0);
+            //odaljen
+        }
+        lambertovaKomponenta += lambert(I, Rd, l, n);
+        phongovaKomponenta += phong(I, Rs, n, l, e, s);
     }
 
-    return vec4f(zupanovaKomponenta.rgb + ambient.rgb + osvetlitev, difuznaTek.a);
+    return zupanovaKomponenta + ambientniaKomponenta + lambertovaKomponenta + phongovaKomponenta;
 }
